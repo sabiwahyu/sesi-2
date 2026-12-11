@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil Biodata Saya</title>
+  <title>Profil Biodata Saya - Moh Wahyu Sabi</title>
   <style>
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -40,7 +40,7 @@
       letter-spacing: .5px;
     }
     nav table { border-collapse: collapse; }
-    nav td { padding-left: 24px; }
+    nav td { padding-left: 22px; }
     nav a {
       text-decoration: none;
       color: #34384d;
@@ -50,7 +50,7 @@
     }
     nav a:hover { color: #4355d5; }
 
-    /* SECTION 2: HEADER DENGAN BACKGROUND GRADASI & EFEK 3D */
+    /* SECTION 2: HEADER */
     #header {
       padding: 55px 5%;
       background: linear-gradient(135deg, #eef2ff 0%, #f8faff 55%, #e4ebff 100%);
@@ -63,7 +63,7 @@
     .hero-table td {
       width: 50%;
       vertical-align: middle;
-      perspective: 1000px; /* Ruang perspektif 3D untuk foto */
+      perspective: 1000px;
     }
     .hero-copy { padding-right: 35px; }
     .eyebrow {
@@ -74,15 +74,48 @@
       font-size: 12px;
     }
     h1 {
-      font-size: clamp(30px, 5vw, 48px);
+      font-size: clamp(30px, 5vw, 46px);
       line-height: 1.15;
-      margin: 10px 0 16px;
+      margin: 10px 0 10px;
       color: #20284f;
     }
-    .hero-copy p { color: #58607a; margin-bottom: 24px; }
-    .button {
+
+    /* FITUR 1: TYPING EFFECT */
+    .typing-wrapper {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4355d5;
+      min-height: 28px;
+      margin-bottom: 14px;
+    }
+    .typing-cursor {
       display: inline-block;
-      padding: 12px 22px;
+      width: 2px;
+      height: 18px;
+      background-color: #4355d5;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.75s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-copy p { color: #58607a; margin-bottom: 24px; }
+
+    /* FITUR 3: TOMBOL AKSI & KONTAK CEPAT */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
       background: #4355d5;
       color: white;
       text-decoration: none;
@@ -99,18 +132,42 @@
       transform: translateY(-3px) scale(1.02);
       box-shadow: 0 12px 24px rgba(67, 85, 213, 0.38);
     }
+    .button-outline {
+      background: #ffffff;
+      color: #3346c8;
+      border: 1.5px solid #c7d2fe;
+      box-shadow: 0 4px 12px rgba(32, 40, 79, 0.06);
+    }
+    .button-outline:hover {
+      background: #f0f4ff;
+      color: #2635a8;
+      box-shadow: 0 10px 20px rgba(67, 85, 213, 0.16);
+    }
+    .button-wa {
+      background: #16a34a;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24);
+    }
+    .button-wa:hover {
+      background: #15803d;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.35);
+    }
 
-    /* FOTO PROFIL DENGAN EFEK 3D HOVER */
-    .hero-image {
+    /* FOTO PROFIL & LENCANA 3D */
+    .hero-visual {
+      position: relative;
       width: 312px;
-      height: 416px;
       max-width: 100%;
+      margin: 0 auto;
+      perspective: 1000px;
+    }
+    .hero-image {
+      width: 100%;
+      height: 416px;
       object-fit: cover;
       border-radius: 14px;
       border: 4px solid #ffffff;
       background: #e4e7f1;
       display: block;
-      margin: 0 auto;
       box-shadow: 0 12px 28px rgba(32, 40, 79, 0.14);
       transform-style: preserve-3d;
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -120,10 +177,47 @@
       transform: rotateY(-7deg) rotateX(5deg) translateY(-8px) scale(1.03);
       box-shadow: 14px 22px 38px rgba(51, 70, 200, 0.28);
     }
+    .tech-badge {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      background: #ffffff;
+      border: 1px solid #e2e8f8;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #20284f;
+      cursor: default;
+      user-select: none;
+      box-shadow: 0 4px 0 #d5def5, 0 12px 24px rgba(32, 40, 79, 0.16);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .tech-badge:hover {
+      animation-play-state: paused;
+      transform: scale(1.12) translateY(-4px) !important;
+      box-shadow: 0 6px 0 #c2cef2, 0 16px 30px rgba(67, 85, 213, 0.28);
+    }
+    .tech-badge svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .badge-html { top: 22px; left: -28px; animation: float3D-a 3.6s ease-in-out infinite; }
+    .badge-css { top: 48px; right: -28px; animation: float3D-b 4.1s ease-in-out infinite; }
+    .badge-js { bottom: 52px; left: -26px; animation: float3D-b 3.9s ease-in-out infinite 0.5s; }
+    .badge-python { bottom: 24px; right: -26px; animation: float3D-a 4.3s ease-in-out infinite 0.8s; }
 
-    /* SECTION 3: BIODATA */
+    @keyframes float3D-a {
+      0%, 100% { transform: translateY(0px) rotateX(6deg) rotateY(-8deg); }
+      50% { transform: translateY(-10px) rotateX(-6deg) rotateY(8deg); }
+    }
+    @keyframes float3D-b {
+      0%, 100% { transform: translateY(0px) rotateX(-6deg) rotateY(8deg); }
+      50% { transform: translateY(-11px) rotateX(6deg) rotateY(-8deg); }
+    }
+
+    /* GENERAL CONTENT SECTION */
     section.content-section {
-      padding: 46px 5%;
+      padding: 48px 5%;
       border-top: 1px solid #e8eaf2;
       text-align: center;
     }
@@ -137,6 +231,8 @@
       color: #858ba0;
       font-size: 14px;
     }
+
+    /* SECTION 3: BIODATA */
     .biodata-table, .portfolio-table {
       width: 100%;
       border-spacing: 12px;
@@ -169,7 +265,62 @@
       margin-bottom: 5px;
     }
 
-    /* SECTION 4: PORTOFOLIO */
+    /* FITUR 2: SECTION SKILLS & TOOLS */
+    #skills {
+      background: #fafbfe;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      text-align: left;
+    }
+    .skill-card {
+      background: #ffffff;
+      border: 1px solid #e3e7f3;
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+    .skill-card:hover {
+      border-color: #c5cff7;
+      transform: perspective(700px) rotateX(3deg) translateY(-5px);
+      box-shadow: 0 14px 26px rgba(67, 85, 213, 0.13);
+    }
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #20284f;
+    }
+    .skill-level {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4355d5;
+      background: #eef2ff;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .skill-bar {
+      width: 100%;
+      height: 8px;
+      background: #e9ecf7;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #4355d5, #6c7ef2);
+      transition: width 1s ease;
+    }
+
+    /* SECTION 5: PORTOFOLIO */
     .portfolio-table td {
       vertical-align: top;
       background: #fff;
@@ -194,39 +345,98 @@
       background: #e4e7f1;
       transition: transform 0.45s ease;
     }
-    .portfolio-table td:hover .project-image {
-      transform: scale(1.05);
-    }
+    .portfolio-table td:hover .project-image { transform: scale(1.05); }
     .project-info { padding: 15px 16px 18px; }
     .project-info h3 { margin: 0 0 5px; font-size: 16px; color: #27315f; }
     .project-info p { margin: 0; color: #747b90; font-size: 13px; }
 
+    /* FOOTER & SOSIAL MEDIA */
     footer {
-      padding: 20px;
+      padding: 28px 20px;
       background: #20284f;
       color: #dce0ff;
       text-align: center;
       font-size: 13px;
     }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .social-links a {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.10);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+    .social-links a:hover {
+      background: #4355d5;
+      transform: translateY(-2px);
+    }
 
+    /* FITUR 4: ANIMASI SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIF TABLET */
+    @media (max-width: 900px) {
+      .hero-copy { padding-right: 20px; }
+      .hero-visual { width: 255px; }
+      .hero-image { height: auto; aspect-ratio: 3 / 4; }
+      .tech-badge { padding: 6px 10px; font-size: 11px; }
+      .badge-html, .badge-js { left: -14px; }
+      .badge-css, .badge-python { right: -14px; }
+      .biodata-table, .portfolio-table { border-spacing: 8px; }
+    }
+
+    /* RESPONSIF SMARTPHONE */
     @media (max-width: 700px) {
-      nav { align-items: flex-start; flex-direction: column; }
-      nav td { padding: 0 16px 0 0; }
+      .container { width: 95%; margin: 15px auto; border-radius: 12px; }
+      nav { align-items: flex-start; flex-direction: column; gap: 12px; }
+      nav td { padding: 0 14px 0 0; }
+      #header { padding: 36px 5%; }
       .hero-table, .hero-table tbody, .hero-table tr, .hero-table td {
         display: block; width: 100%;
       }
-      .hero-copy { padding: 0 0 25px; }
-      .hero-image {
-        width: 240px;
-        height: 320px;
-        margin: 0 auto;
-      }
-      .biodata-table, .portfolio-table { border-spacing: 6px; }
+      .hero-copy { padding: 0 0 28px; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { width: min(240px, 75%); margin: 0 auto; }
+      .hero-image { height: auto; aspect-ratio: 3 / 4; }
+      .tech-badge { padding: 6px 9px; font-size: 11px; border-radius: 10px; }
+      .tech-badge svg { width: 16px; height: 16px; }
+      .badge-html { top: 14px; left: -16px; }
+      .badge-css { top: 34px; right: -16px; }
+      .badge-js { bottom: 36px; left: -16px; }
+      .badge-python { bottom: 14px; right: -16px; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+      .biodata-table, .portfolio-table { border-spacing: 0; }
       .biodata-table td { display: block; width: 100%; margin-bottom: 10px; }
       .portfolio-table, .portfolio-table tbody, .portfolio-table tr, .portfolio-table td {
         display: block; width: 100%;
       }
       .portfolio-table td { margin-bottom: 14px; }
+    }
+
+    @media (hover: none) {
+      .hero-image:hover,
+      .biodata-table td:hover,
+      .skill-card:hover,
+      .portfolio-table td:hover { transform: none; }
     }
   </style>
 </head>
@@ -240,12 +450,13 @@
         <tr>
           <td><a href="#header">Header</a></td>
           <td><a href="#biodata">Biodata</a></td>
+          <td><a href="#skills">Skills</a></td>
           <td><a href="#portofolio">Portofolio</a></td>
         </tr>
       </table>
     </nav>
 
-    <!-- SECTION 2: JUDUL DI KIRI DAN GAMBAR DI KANAN -->
+    <!-- SECTION 2: HEADER -->
     <header id="header">
       <table class="hero-table">
         <tr>
@@ -253,25 +464,73 @@
             <div class="hero-copy">
               <div class="eyebrow">Selamat datang</div>
               <h1>Halo, Saya Moh Wahyu Sabi</h1>
+              <!-- Efek Mengetik Otomatis -->
+              <div class="typing-wrapper">
+                <span id="typing-text"></span><span class="typing-cursor"></span>
+              </div>
               <p>
                 Selamat datang di website profil pribadi saya.
                 Website ini berisi informasi singkat tentang diri saya,
-                pendidikan, hobi, dan beberapa portofolio.
+                pendidikan, keahlian, hobi, dan beberapa portofolio.
               </p>
-              <a class="button" href="#biodata">Pelajari Lebih Lanjut</a>
+              <!-- Tombol Aksi & Kontak Cepat -->
+              <div class="hero-actions">
+                <a class="button" href="#biodata">Pelajari Lebih Lanjut</a>
+                <a class="button button-outline" href="mailto:sabiwahyu@gmail.com">Kirim Email</a>
+                <a class="button button-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
             </div>
           </td>
           <td>
-            <img class="hero-image"
-              src="Wahyu.jpeg"
-              alt="Foto profil saya">
+            <div class="hero-visual">
+              <div class="tech-badge badge-html">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="#E44D26" d="M5.9 27.6L3.7 2.8h24.6l-2.2 24.8L16 30.4z"/>
+                  <path fill="#F16529" d="M16 28.3l8.1-2.2 1.9-21.2H16z"/>
+                  <path fill="#EBEBEB" d="M16 14h-4.1l-.3-3.2H16V7.7H8.2l.8 9.4H16zm0 8.2l-3.5-.9-.2-2.5H9.2l.4 4.9 6.4 1.8z"/>
+                  <path fill="#FFF" d="M16 14v3.1h3.8l-.4 4.1-3.4.9v3.2l6.4-1.8.8-9.5zm0-6.3v3.1h7.5l.3-3.1z"/>
+                </svg>
+                <span>HTML</span>
+              </div>
+
+              <div class="tech-badge badge-css">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="#1572B6" d="M5.9 27.6L3.7 2.8h24.6l-2.2 24.8L16 30.4z"/>
+                  <path fill="#33A9DC" d="M16 28.3l8.1-2.2 1.9-21.2H16z"/>
+                  <path fill="#FFF" d="M16 13.8h4l.3-3.1H16V7.7h7.7l-.8 9.2H16z"/>
+                  <path fill="#EBEBEB" d="M16 22.1l-3.5-.9-.2-2.5H9.2l.4 4.9 6.4 1.8zm0-8.3H8.6l.3 3.1H16z"/>
+                  <path fill="#FFF" d="M19.7 16.9l-.4 4.3-3.3.9v3.2l6.3-1.8.5-6.6z"/>
+                </svg>
+                <span>CSS</span>
+              </div>
+
+              <div class="tech-badge badge-js">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <rect width="26" height="26" x="3" y="3" rx="4" fill="#F7DF1E"/>
+                  <path fill="#1E1E1E" d="M17.3 22.3c.6 1 1.4 1.7 2.8 1.7 1.2 0 1.9-.6 1.9-1.4 0-1-.8-1.3-2.1-1.9l-.7-.3c-2.1-.9-3.4-2-3.4-4.3 0-2.1 1.6-3.8 4.2-3.8 1.8 0 3.1.6 4 2.3l-2.2 1.4c-.5-.9-1-1.2-1.8-1.2-.8 0-1.3.5-1.3 1.2 0 .9.5 1.2 1.8 1.8l.7.3c2.4 1 3.8 2.1 3.8 4.5 0 2.6-2 4-4.7 4-2.6 0-4.3-1.2-5.2-2.9zm-8.6.2c.4.8.8 1.4 1.8 1.4.9 0 1.5-.4 1.5-1.8v-9.6h2.8v9.7c0 2.9-1.7 4.3-4.2 4.3-2.3 0-3.6-1.2-4.2-2.6z"/>
+                </svg>
+                <span>JavaScript</span>
+              </div>
+
+              <div class="tech-badge badge-python">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="#3776AB" d="M15.9 3C10.5 3 10.9 5.3 10.9 5.3v2.4h5.1v.8H8.8S5.3 8.1 5.3 13.6s3 5.3 3 5.3h1.8v-2.6s-.1-3 3-3h5.1s2.9.1 2.9-2.8V5.9S21.5 3 15.9 3zm-2.8 1.7c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9z"/>
+                  <path fill="#FFD43B" d="M16.1 29c5.4 0 5-2.3 5-2.3v-2.4H16v-.8h7.2s3.5.4 3.5-5.1-3-5.3-3-5.3h-1.8v2.6s.1 3-3 3h-5.1s-2.9-.1-2.9 2.8v4.6S10.5 29 16.1 29zm2.8-1.7c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/>
+                </svg>
+                <span>Python</span>
+              </div>
+
+              <img class="hero-image"
+                src="Wahyu.jpeg"
+                alt="Foto profil saya">
+            </div>
           </td>
         </tr>
       </table>
     </header>
 
-    <!-- SECTION 3: BIODATA DENGAN 6 BOX -->
-    <section class="content-section" id="biodata">
+    <!-- SECTION 3: BIODATA -->
+    <section class="content-section reveal" id="biodata">
       <h2 class="section-title">About Me</h2>
       <p class="section-subtitle">Berikut adalah informasi singkat tentang diri saya.</p>
 
@@ -289,8 +548,48 @@
       </table>
     </section>
 
-    <!-- SECTION 4: PORTOFOLIO -->
-    <section class="content-section" id="portofolio">
+    <!-- SECTION 4: SKILLS & TOOLS -->
+    <section class="content-section reveal" id="skills">
+      <h2 class="section-title">Skills & Tools</h2>
+      <p class="section-subtitle">Beberapa teknologi dan keahlian yang sedang saya kuasai dan kembangkan.</p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>HTML5 & CSS3</span>
+            <span class="skill-level">Menengah</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>JavaScript Dasar</span>
+            <span class="skill-level">Belajar Aktif</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 70%;"></div></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>Python Programming</span>
+            <span class="skill-level">Belajar Aktif</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>Microsoft Office & Kerja Tim</span>
+            <span class="skill-level">Baik</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" style="width: 88%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PORTOFOLIO -->
+    <section class="content-section reveal" id="portofolio">
       <h2 class="section-title">Portofolio</h2>
       <p class="section-subtitle">Beberapa contoh karya dan proyek saya.</p>
 
@@ -327,9 +626,70 @@
       </table>
     </section>
 
+    <!-- FOOTER DENGAN SOSIAL MEDIA -->
     <footer>
+      <div class="social-links">
+        <a href="mailto:sabiwahyu@gmail.com">Email</a>
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
       &copy; 2026 Wahyu Sabi - Website Profil Pribadi
     </footer>
   </div>
+
+  <!-- SCRIPT UNTUK TYPING EFFECT & SCROLL REVEAL -->
+  <script>
+    // 1. Typing Effect
+    const roles = [
+      "Fresh Graduate",
+      "Web Developer Enthusiast",
+      "HTML, CSS & JS Learner",
+      "Python Programming Learner"
+    ];
+    const typingEl = document.getElementById("typing-text");
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function typeLoop() {
+      const currentWord = roles[roleIndex];
+      if (isDeleting) {
+        typingEl.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingEl.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 45 : 95;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        speed = 1600; // Jeda saat kata selesai diketik
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 350;
+      }
+
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    // 2. Scroll Reveal Effect
+    const revealElements = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
