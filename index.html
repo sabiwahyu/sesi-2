@@ -22,6 +22,7 @@
       overflow: hidden;
       box-shadow: 0 10px 35px rgba(28, 39, 85, .10);
     }
+
     /* SECTION 1: MENU */
     nav {
       display: flex;
@@ -45,15 +46,25 @@
       color: #34384d;
       font-size: 14px;
       font-weight: 600;
+      transition: color 0.25s ease;
     }
     nav a:hover { color: #4355d5; }
-    /* SECTION 2: HEADER */
-    #header { padding: 55px 5%; }
+
+    /* SECTION 2: HEADER DENGAN BACKGROUND GRADASI & EFEK 3D */
+    #header {
+      padding: 55px 5%;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8faff 55%, #e4ebff 100%);
+      border-bottom: 1px solid #e2e7f7;
+    }
     .hero-table {
       width: 100%;
       border-collapse: collapse;
     }
-    .hero-table td { width: 50%; vertical-align: middle; }
+    .hero-table td {
+      width: 50%;
+      vertical-align: middle;
+      perspective: 1000px; /* Ruang perspektif 3D untuk foto */
+    }
     .hero-copy { padding-right: 35px; }
     .eyebrow {
       color: #4355d5;
@@ -68,30 +79,51 @@
       margin: 10px 0 16px;
       color: #20284f;
     }
-    .hero-copy p { color: #666d82; margin-bottom: 24px; }
+    .hero-copy p { color: #58607a; margin-bottom: 24px; }
     .button {
       display: inline-block;
-      padding: 11px 20px;
+      padding: 12px 22px;
       background: #4355d5;
       color: white;
       text-decoration: none;
-      border-radius: 7px;
+      border-radius: 8px;
       font-weight: 700;
       font-size: 14px;
+      box-shadow: 0 6px 16px rgba(67, 85, 213, 0.25);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease,
+                  background-color 0.3s ease;
     }
+    .button:hover {
+      background: #3344c2;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(67, 85, 213, 0.38);
+    }
+
+    /* FOTO PROFIL DENGAN EFEK 3D HOVER */
     .hero-image {
       width: 312px;
       height: 416px;
       max-width: 100%;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 14px;
+      border: 4px solid #ffffff;
       background: #e4e7f1;
       display: block;
       margin: 0 auto;
+      box-shadow: 0 12px 28px rgba(32, 40, 79, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.4s ease;
     }
+    .hero-image:hover {
+      transform: rotateY(-7deg) rotateX(5deg) translateY(-8px) scale(1.03);
+      box-shadow: 14px 22px 38px rgba(51, 70, 200, 0.28);
+    }
+
     /* SECTION 3: BIODATA */
     section.content-section {
-      padding: 42px 5%;
+      padding: 46px 5%;
       border-top: 1px solid #e8eaf2;
       text-align: center;
     }
@@ -107,16 +139,26 @@
     }
     .biodata-table, .portfolio-table {
       width: 100%;
-      border-spacing: 10px;
+      border-spacing: 12px;
       table-layout: fixed;
     }
     .biodata-table td {
-      padding: 17px 12px;
-      background: #f1f2f7;
-      border: 1px solid #e5e7ef;
-      border-radius: 8px;
+      padding: 20px 14px;
+      background: #f5f7fc;
+      border: 1px solid #e3e7f3;
+      border-radius: 10px;
       color: #414760;
       font-weight: 600;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  background-color 0.35s ease,
+                  border-color 0.35s ease;
+    }
+    .biodata-table td:hover {
+      background: #ffffff;
+      border-color: #c5cff7;
+      transform: perspective(700px) rotateX(4deg) translateY(-6px);
+      box-shadow: 0 14px 28px rgba(67, 85, 213, 0.15);
     }
     .biodata-table strong {
       display: block;
@@ -126,14 +168,23 @@
       letter-spacing: .7px;
       margin-bottom: 5px;
     }
+
     /* SECTION 4: PORTOFOLIO */
     .portfolio-table td {
       vertical-align: top;
       background: #fff;
       border: 1px solid #e3e6ef;
-      border-radius: 9px;
+      border-radius: 11px;
       overflow: hidden;
       text-align: left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+    .portfolio-table td:hover {
+      border-color: #c5cff7;
+      transform: perspective(800px) rotateX(3deg) translateY(-8px);
+      box-shadow: 0 16px 32px rgba(32, 40, 79, 0.16);
     }
     .project-image {
       width: 100%;
@@ -141,10 +192,15 @@
       display: block;
       object-fit: cover;
       background: #e4e7f1;
+      transition: transform 0.45s ease;
     }
-    .project-info { padding: 13px 15px 17px; }
+    .portfolio-table td:hover .project-image {
+      transform: scale(1.05);
+    }
+    .project-info { padding: 15px 16px 18px; }
     .project-info h3 { margin: 0 0 5px; font-size: 16px; color: #27315f; }
     .project-info p { margin: 0; color: #747b90; font-size: 13px; }
+
     footer {
       padding: 20px;
       background: #20284f;
@@ -152,6 +208,7 @@
       text-align: center;
       font-size: 13px;
     }
+
     @media (max-width: 700px) {
       nav { align-items: flex-start; flex-direction: column; }
       nav td { padding: 0 16px 0 0; }
@@ -165,7 +222,7 @@
         margin: 0 auto;
       }
       .biodata-table, .portfolio-table { border-spacing: 6px; }
-      .biodata-table td { display: block; width: 100%; margin-bottom: 8px; }
+      .biodata-table td { display: block; width: 100%; margin-bottom: 10px; }
       .portfolio-table, .portfolio-table tbody, .portfolio-table tr, .portfolio-table td {
         display: block; width: 100%;
       }
