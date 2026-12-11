@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Biodata Saya</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #20243a;
+      background: #f3f5fb;
+      line-height: 1.6;
+    }
+    .container {
+      width: min(1100px, 92%);
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(28, 39, 85, .10);
+    }
+    /* SECTION 1: MENU */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 5%;
+      background: #fff;
+      border-bottom: 1px solid #e8eaf2;
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      color: #3346c8;
+      letter-spacing: .5px;
+    }
+    nav table { border-collapse: collapse; }
+    nav td { padding-left: 24px; }
+    nav a {
+      text-decoration: none;
+      color: #34384d;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    nav a:hover { color: #4355d5; }
+    /* SECTION 2: HEADER */
+    #header { padding: 55px 5%; }
+    .hero-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .hero-table td { width: 50%; vertical-align: middle; }
+    .hero-copy { padding-right: 35px; }
+    .eyebrow {
+      color: #4355d5;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.15;
+      margin: 10px 0 16px;
+      color: #20284f;
+    }
+    .hero-copy p { color: #666d82; margin-bottom: 24px; }
+    .button {
+      display: inline-block;
+      padding: 11px 20px;
+      background: #4355d5;
+      color: white;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .hero-image {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #e4e7f1;
+    }
+    /* SECTION 3: BIODATA */
+    section.content-section {
+      padding: 42px 5%;
+      border-top: 1px solid #e8eaf2;
+      text-align: center;
+    }
+    .section-title {
+      margin: 0 0 5px;
+      color: #20284f;
+      font-size: 29px;
+    }
+    .section-subtitle {
+      margin: 0 0 28px;
+      color: #858ba0;
+      font-size: 14px;
+    }
+    .biodata-table, .portfolio-table {
+      width: 100%;
+      border-spacing: 10px;
+      table-layout: fixed;
+    }
+    .biodata-table td {
+      padding: 17px 12px;
+      background: #f1f2f7;
+      border: 1px solid #e5e7ef;
+      border-radius: 8px;
+      color: #414760;
+      font-weight: 600;
+    }
+    .biodata-table strong {
+      display: block;
+      color: #4355d5;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin-bottom: 5px;
+    }
+    /* SECTION 4: PORTOFOLIO */
+    .portfolio-table td {
+      vertical-align: top;
+      background: #fff;
+      border: 1px solid #e3e6ef;
+      border-radius: 9px;
+      overflow: hidden;
+      text-align: left;
+    }
+    .project-image {
+      width: 100%;
+      height: 150px;
+      display: block;
+      object-fit: cover;
+      background: #e4e7f1;
+    }
+    .project-info { padding: 13px 15px 17px; }
+    .project-info h3 { margin: 0 0 5px; font-size: 16px; color: #27315f; }
+    .project-info p { margin: 0; color: #747b90; font-size: 13px; }
+    footer {
+      padding: 20px;
+      background: #20284f;
+      color: #dce0ff;
+      text-align: center;
+      font-size: 13px;
+    }
+    @media (max-width: 700px) {
+      nav { align-items: flex-start; flex-direction: column; }
+      nav td { padding: 0 16px 0 0; }
+      .hero-table, .hero-table tbody, .hero-table tr, .hero-table td {
+        display: block; width: 100%;
+      }
+      .hero-copy { padding: 0 0 25px; }
+      .hero-image { height: 220px; }
+      .biodata-table, .portfolio-table { border-spacing: 6px; }
+      .biodata-table td { display: block; width: 100%; margin-bottom: 8px; }
+      .portfolio-table, .portfolio-table tbody, .portfolio-table tr, .portfolio-table td {
+        display: block; width: 100%;
+      }
+      .portfolio-table td { margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- SECTION 1: MENU -->
+    <nav>
+      <div class="brand">MY PROFILE</div>
+      <table aria-label="Navigasi website">
+        <tr>
+          <td><a href="#header">Header</a></td>
+          <td><a href="#biodata">Biodata</a></td>
+          <td><a href="#portofolio">Portofolio</a></td>
+        </tr>
+      </table>
+    </nav>
+
+    <!-- SECTION 2: JUDUL DI KIRI DAN GAMBAR DI KANAN -->
+    <header id="header">
+      <table class="hero-table">
+        <tr>
+          <td>
+            <div class="hero-copy">
+              <div class="eyebrow">Selamat datang</div>
+              <h1>Halo, Saya [Nama Kamu]</h1>
+              <p>
+                Selamat datang di website profil pribadi saya.
+                Website ini berisi informasi singkat tentang diri saya,
+                pendidikan, hobi, dan beberapa portofolio.
+              </p>
+              <a class="button" href="#biodata">Pelajari Lebih Lanjut</a>
+            </div>
+          </td>
+          <td>
+            <!-- Ganti URL gambar di bawah dengan foto milikmu -->
+            <img class="hero-image"
+              src="https://placehold.co/600x400/e4e7f1/59627e?text=Foto+Profil"
+              alt="Foto profil saya">
+          </td>
+        </tr>
+      </table>
+    </header>
+
+    <!-- SECTION 3: BIODATA DENGAN 6 BOX -->
+    <section class="content-section" id="biodata">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Berikut adalah informasi singkat tentang diri saya.</p>
+
+      <table class="biodata-table">
+        <tr>
+          <td><strong>Nama Lengkap</strong>[Nama Kamu]</td>
+          <td><strong>Pendidikan</strong>[Nama Sekolah]</td>
+          <td><strong>Pekerjaan</strong>Pelajar</td>
+        </tr>
+        <tr>
+          <td><strong>Kontak</strong>[Email / Nomor HP]</td>
+          <td><strong>Hobi</strong>[Hobi Kamu]</td>
+          <td><strong>Alamat</strong>[Kota / Domisili]</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- SECTION 4: PORTOFOLIO -->
+    <section class="content-section" id="portofolio">
+      <h2 class="section-title">Portofolio</h2>
+      <p class="section-subtitle">Beberapa contoh karya dan proyek saya.</p>
+
+      <table class="portfolio-table">
+        <tr>
+          <td>
+            <img class="project-image"
+              src="https://placehold.co/350x200/dfe4f5/59627e?text=Project+1"
+              alt="Gambar proyek pertama">
+            <div class="project-info">
+              <h3>Proyek 1</h3>
+              <p>Deskripsi singkat proyek pertama saya.</p>
+            </div>
+          </td>
+          <td>
+            <img class="project-image"
+              src="https://placehold.co/350x200/e8e2f5/665b86?text=Project+2"
+              alt="Gambar proyek kedua">
+            <div class="project-info">
+              <h3>Proyek 2</h3>
+              <p>Deskripsi singkat proyek kedua saya.</p>
+            </div>
+          </td>
+          <td>
+            <img class="project-image"
+              src="https://placehold.co/350x200/e1edf0/52727b?text=Project+3"
+              alt="Gambar proyek ketiga">
+            <div class="project-info">
+              <h3>Proyek 3</h3>
+              <p>Deskripsi singkat proyek ketiga saya.</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <footer>
+      &copy; 2026 [Nama Kamu] - Website Profil Pribadi
+    </footer>
+  </div>
+</body>
+</html>
